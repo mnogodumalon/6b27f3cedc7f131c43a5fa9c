@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du bekommst eine App, mit der du das 45-jährige Klassentreffen im nächsten Jahr planst und durchführst. Die vorhandenen Klassenkameraden bleiben erhalten und werden zum neuen Treffen eingeladen. Du verwaltest Anmeldungen mit Zusage, Begleitpersonen, Übernachtung, Essenswünschen und Zahlungsstatus. Dazu gibt es ein Programm mit Aufgaben samt Verantwortlichen sowie ein Budget mit geplanten und tatsächlichen Einnahmen und Ausgaben. Das Dashboard zeigt, wie viele zugesagt haben und wie das Budget steht.",
+    "outside_users": [],
+    "roles": [
+      "Organisator",
+      "Helfer im Orga-Team"
+    ],
+    "main_tasks": [
+      "Klassentreffen mit Termin, Location und Kosten anlegen",
+      "Klassenkameraden zum Treffen einladen und Anmeldungen verwalten",
+      "Zusagen, Absagen und Zahlungen verfolgen",
+      "Programmpunkte und Aufgaben mit Verantwortlichen planen",
+      "Budget aus Einnahmen und Ausgaben im Blick behalten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Organisator",
+        "role": "administrator",
+        "apps": [
+          "klassenkameraden",
+          "klassentreffen",
+          "anmeldungen",
+          "programm_und_aufgaben",
+          "budget"
+        ]
+      },
+      {
+        "persona": "Helfer im Orga-Team",
+        "role": "standard",
+        "apps": [
+          "anmeldungen",
+          "programm_und_aufgaben",
+          "klassenkameraden",
+          "klassentreffen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "klassentreffen-anlegen",
+      "label": {
+        "de": "Klassentreffen anlegen",
+        "en": "Create class reunion"
+      },
+      "description": "Das 45-jährige Klassentreffen mit Termin, Anmeldeschluss, Location und Kosten pro Person anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "klassentreffen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "titel": "user",
+            "jubilaeum_jahre": "user",
+            "termin": "user",
+            "anmeldeschluss": "user",
+            "location_name": "user",
+            "location_strasse": "user",
+            "location_hausnummer": "user",
+            "location_plz": "user",
+            "location_ort": "user",
+            "kosten_pro_person": "user",
+            "beschreibung": "user"
+          },
+          "multiple": false,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `klassentreffen-anlegen` — Klassentreffen anlegen\nDas 45-jährige Klassentreffen mit Termin, Anmeldeschluss, Location und Kosten pro Person anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useKlassentreffenAnlegenFlow } from '@/lib/journey/flows/KlassentreffenAnlegen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Titel und Jubiläum in Jahren eintragen\n2. Datum, Uhrzeit und Anmeldeschluss festlegen\n3. Location mit Adresse eintragen\n4. Kosten pro Person und Beschreibung ergänzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `klassentreffen`:\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `jubilaeum_jahre`: the user enters it (bind it through the layer: form.field/…)\n    - `termin`: the user enters it (bind it through the layer: form.field/…)\n    - `anmeldeschluss`: the user enters it (bind it through the layer: form.field/…)\n    - `location_name`: the user enters it (bind it through the layer: form.field/…)\n    - `location_strasse`: the user enters it (bind it through the layer: form.field/…)\n    - `location_hausnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `location_plz`: the user enters it (bind it through the layer: form.field/…)\n    - `location_ort`: the user enters it (bind it through the layer: form.field/…)\n    - `kosten_pro_person`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n\n## Success page\n- shows: `klassentreffen.titel`, `klassentreffen.termin`\n- next flows to offer: `klassenkameraden-einladen`\n\n## Never write these — another flow or a tool owns them\n- `anmeldungen.klassentreffen` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.klassenkamerad` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.status` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.zahlungsstatus` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.anzahl_begleitpersonen` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.uebernachtung` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.essenswuensche` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.bemerkung` (owner: intent `rueckmeldung-erfassen`)\n- `programm_und_aufgaben.klassentreffen` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.titel` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.art` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.termin` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.verantwortlicher` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.status` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.beschreibung` (owner: intent `programm-aufgabe-planen`)\n- `budget.klassentreffen` (owner: intent `budget-planen`)\n- `budget.bezeichnung` (owner: intent `budget-planen`)\n- `budget.art` (owner: intent `budget-planen`)\n- `budget.kategorie` (owner: intent `budget-planen`)\n- `budget.geplanter_betrag` (owner: intent `budget-planen`)\n- `budget.tatsaechlicher_betrag` (owner: tool `budget-teilnahmegebuehren-buchen`)\n"
+    },
+    {
+      "slug": "klassenkameraden-einladen",
+      "label": {
+        "de": "Klassenkameraden einladen",
+        "en": "Invite classmates"
+      },
+      "description": "Mehrere Klassenkameraden auf einmal zu einem Klassentreffen als Anmeldung mit Status eingeladen anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "anmeldungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "klassentreffen": "picked",
+            "klassenkamerad": "picked",
+            "status": "fixed:eingeladen",
+            "zahlungsstatus": "fixed:offen"
+          },
+          "multiple": true,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `klassenkameraden-einladen` — Klassenkameraden einladen\nMehrere Klassenkameraden auf einmal zu einem Klassentreffen als Anmeldung mit Status eingeladen anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useKlassenkameradenEinladenFlow } from '@/lib/journey/flows/KlassenkameradenEinladen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: klassentreffen, klassenkamerad), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Klassentreffen auswählen\n2. Mehrere Klassenkameraden aus der Liste auswählen\n3. Anmeldungen werden mit Status eingeladen und Zahlungsstatus offen angelegt\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `anmeldungen` — SEVERAL per run: `flow.lists.anmeldungen` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.anmeldungen}>` on their own step; the plan creates one record per entry:\n    - `klassentreffen`: from the record the user picks in this flow\n    - `klassenkamerad`: from the record the user picks in this flow\n    - `status`: fixed value `eingeladen` — set it in the plan step's values, never ask\n    - `zahlungsstatus`: fixed value `offen` — set it in the plan step's values, never ask\n\n## Reads\n- `klassenkameraden` columns vorname, nachname, ort, kontaktstatus\n- `klassentreffen` columns titel, termin\n\n## Checks BEFORE the write (block the submit with the message when they fail)\n- unique (field=`anmeldungen.klassenkamerad`) — message: „Dieser Klassenkamerad ist zu diesem Klassentreffen schon angemeldet.“\n\n## Success page\n- shows: `anmeldungen.klassenkamerad`, `anmeldungen.status`\n- next flows to offer: `rueckmeldung-erfassen`\n\n## Never write these — another flow or a tool owns them\n- `klassentreffen.titel` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.jubilaeum_jahre` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.termin` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.anmeldeschluss` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_name` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_strasse` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_hausnummer` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_plz` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_ort` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.kosten_pro_person` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.beschreibung` (owner: intent `klassentreffen-anlegen`)\n- `anmeldungen.anzahl_begleitpersonen` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.uebernachtung` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.essenswuensche` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.bemerkung` (owner: intent `rueckmeldung-erfassen`)\n- `programm_und_aufgaben.klassentreffen` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.titel` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.art` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.termin` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.verantwortlicher` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.status` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.beschreibung` (owner: intent `programm-aufgabe-planen`)\n- `budget.klassentreffen` (owner: intent `budget-planen`)\n- `budget.bezeichnung` (owner: intent `budget-planen`)\n- `budget.art` (owner: intent `budget-planen`)\n- `budget.kategorie` (owner: intent `budget-planen`)\n- `budget.geplanter_betrag` (owner: intent `budget-planen`)\n- `budget.tatsaechlicher_betrag` (owner: tool `budget-teilnahmegebuehren-buchen`)\n"
+    },
+    {
+      "slug": "rueckmeldung-erfassen",
+      "label": {
+        "de": "Rückmeldung erfassen",
+        "en": "Record response"
+      },
+      "description": "Zusage oder Absage einer Anmeldung mit Begleitpersonen, Übernachtung, Essenswünschen und Zahlungsstatus erfassen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "anmeldungen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "user",
+            "anzahl_begleitpersonen": "user",
+            "uebernachtung": "user",
+            "essenswuensche": "user",
+            "zahlungsstatus": "user",
+            "bemerkung": "user"
+          },
+          "multiple": false,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `rueckmeldung-erfassen` — Rückmeldung erfassen\nZusage oder Absage einer Anmeldung mit Begleitpersonen, Übernachtung, Essenswünschen und Zahlungsstatus erfassen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useRueckmeldungErfassenFlow } from '@/lib/journey/flows/RueckmeldungErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `anmeldungen`: `{...flow.picks.anmeldungen.select} {...flow.pick('anmeldungen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene oder eingeladene Anmeldung auswählen\n2. Zusage oder Absage setzen\n3. Begleitpersonen, Übernachtung und Essenswünsche eintragen\n4. Zahlungsstatus und Bemerkung ergänzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `anmeldungen`:\n    - `status`: the user enters it (bind it through the layer: form.field/…)\n    - `anzahl_begleitpersonen`: the user enters it (bind it through the layer: form.field/…)\n    - `uebernachtung`: the user enters it (bind it through the layer: form.field/…)\n    - `essenswuensche`: the user enters it (bind it through the layer: form.field/…)\n    - `zahlungsstatus`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkung`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `anmeldungen` columns klassentreffen, klassenkamerad, status, zahlungsstatus\n\n## Success page\n- shows: `anmeldungen.status`, `anmeldungen.zahlungsstatus`\n\n## Never write these — another flow or a tool owns them\n- `klassentreffen.titel` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.jubilaeum_jahre` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.termin` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.anmeldeschluss` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_name` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_strasse` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_hausnummer` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_plz` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_ort` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.kosten_pro_person` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.beschreibung` (owner: intent `klassentreffen-anlegen`)\n- `anmeldungen.klassentreffen` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.klassenkamerad` (owner: intent `klassenkameraden-einladen`)\n- `programm_und_aufgaben.klassentreffen` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.titel` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.art` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.termin` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.verantwortlicher` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.status` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.beschreibung` (owner: intent `programm-aufgabe-planen`)\n- `budget.klassentreffen` (owner: intent `budget-planen`)\n- `budget.bezeichnung` (owner: intent `budget-planen`)\n- `budget.art` (owner: intent `budget-planen`)\n- `budget.kategorie` (owner: intent `budget-planen`)\n- `budget.geplanter_betrag` (owner: intent `budget-planen`)\n- `budget.tatsaechlicher_betrag` (owner: tool `budget-teilnahmegebuehren-buchen`)\n"
+    },
+    {
+      "slug": "programm-aufgabe-planen",
+      "label": {
+        "de": "Programm und Aufgaben planen",
+        "en": "Plan program and tasks"
+      },
+      "description": "Mehrere Programmpunkte oder Aufgaben zu einem Klassentreffen mit Verantwortlichem und Termin anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "programm_und_aufgaben",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "klassentreffen": "picked",
+            "titel": "user",
+            "art": "user",
+            "termin": "user",
+            "verantwortlicher": "picked",
+            "status": "fixed:offen",
+            "beschreibung": "user"
+          },
+          "multiple": true,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `programm-aufgabe-planen` — Programm und Aufgaben planen\nMehrere Programmpunkte oder Aufgaben zu einem Klassentreffen mit Verantwortlichem und Termin anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useProgrammAufgabePlanenFlow } from '@/lib/journey/flows/ProgrammAufgabePlanen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: klassentreffen, verantwortlicher), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Klassentreffen auswählen\n2. Mehrere Programmpunkte oder Aufgaben mit Titel, Art und Termin erfassen\n3. Verantwortlichen aus den Klassenkameraden wählen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `programm_und_aufgaben` — SEVERAL per run: `flow.lists.programm_und_aufgaben` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.programm_und_aufgaben}>` on their own step; the plan creates one record per entry:\n    - `klassentreffen`: from the record the user picks in this flow\n    - `titel`: the user enters it (bind it through the layer: form.field/…)\n    - `art`: the user enters it (bind it through the layer: form.field/…)\n    - `termin`: the user enters it (bind it through the layer: form.field/…)\n    - `verantwortlicher`: from the record the user picks in this flow\n    - `status`: fixed value `offen` — set it in the plan step's values, never ask\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `klassenkameraden` columns vorname, nachname\n\n## Success page\n- shows: `programm_und_aufgaben.titel`, `programm_und_aufgaben.verantwortlicher`\n- next flows to offer: `budget-planen`\n\n## Never write these — another flow or a tool owns them\n- `klassentreffen.titel` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.jubilaeum_jahre` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.termin` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.anmeldeschluss` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_name` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_strasse` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_hausnummer` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_plz` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_ort` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.kosten_pro_person` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.beschreibung` (owner: intent `klassentreffen-anlegen`)\n- `anmeldungen.klassentreffen` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.klassenkamerad` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.status` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.zahlungsstatus` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.anzahl_begleitpersonen` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.uebernachtung` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.essenswuensche` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.bemerkung` (owner: intent `rueckmeldung-erfassen`)\n- `budget.klassentreffen` (owner: intent `budget-planen`)\n- `budget.bezeichnung` (owner: intent `budget-planen`)\n- `budget.art` (owner: intent `budget-planen`)\n- `budget.kategorie` (owner: intent `budget-planen`)\n- `budget.geplanter_betrag` (owner: intent `budget-planen`)\n- `budget.tatsaechlicher_betrag` (owner: tool `budget-teilnahmegebuehren-buchen`)\n"
+    },
+    {
+      "slug": "budget-planen",
+      "label": {
+        "de": "Budget planen",
+        "en": "Plan budget"
+      },
+      "description": "Mehrere Einnahmen und Ausgaben mit geplanten Beträgen zu einem Klassentreffen erfassen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "budget",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "klassentreffen": "picked",
+            "bezeichnung": "user",
+            "art": "user",
+            "kategorie": "user",
+            "geplanter_betrag": "user"
+          },
+          "multiple": true,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `budget-planen` — Budget planen\nMehrere Einnahmen und Ausgaben mit geplanten Beträgen zu einem Klassentreffen erfassen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useBudgetPlanenFlow } from '@/lib/journey/flows/BudgetPlanen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: klassentreffen), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Klassentreffen auswählen\n2. Mehrere Budgetposten mit Bezeichnung, Art und Kategorie erfassen\n3. Geplante Beträge eintragen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `budget` — SEVERAL per run: `flow.lists.budget` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.budget}>` on their own step; the plan creates one record per entry:\n    - `klassentreffen`: from the record the user picks in this flow\n    - `bezeichnung`: the user enters it (bind it through the layer: form.field/…)\n    - `art`: the user enters it (bind it through the layer: form.field/…)\n    - `kategorie`: the user enters it (bind it through the layer: form.field/…)\n    - `geplanter_betrag`: the user enters it (bind it through the layer: form.field/…)\n\n## Success page\n- shows: `budget.bezeichnung`, `budget.geplanter_betrag`\n\n## Never write these — another flow or a tool owns them\n- `klassentreffen.titel` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.jubilaeum_jahre` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.termin` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.anmeldeschluss` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_name` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_strasse` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_hausnummer` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_plz` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.location_ort` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.kosten_pro_person` (owner: intent `klassentreffen-anlegen`)\n- `klassentreffen.beschreibung` (owner: intent `klassentreffen-anlegen`)\n- `anmeldungen.klassentreffen` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.klassenkamerad` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.status` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.zahlungsstatus` (owner: intent `klassenkameraden-einladen`)\n- `anmeldungen.anzahl_begleitpersonen` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.uebernachtung` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.essenswuensche` (owner: intent `rueckmeldung-erfassen`)\n- `anmeldungen.bemerkung` (owner: intent `rueckmeldung-erfassen`)\n- `programm_und_aufgaben.klassentreffen` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.titel` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.art` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.termin` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.verantwortlicher` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.status` (owner: intent `programm-aufgabe-planen`)\n- `programm_und_aufgaben.beschreibung` (owner: intent `programm-aufgabe-planen`)\n- `budget.tatsaechlicher_betrag` (owner: tool `budget-teilnahmegebuehren-buchen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [
+    {
+      "id": "anmeldeschluss-status-setzen",
+      "purpose": "Täglich prüfen: Anmeldungen, die noch „Eingeladen“ sind, deren Klassentreffen aber nicht mehr anmeldbar ist, bleiben unverändert; stattdessen wird nur eine Zusammenfassung gemailt."
+    },
+    {
+      "id": "budget-teilnahmegebuehren-buchen",
+      "purpose": "Bei Zusage oder Zahlung einer Anmeldung wird der Budgetposten Teilnahmegebühren des Klassentreffens aktualisiert; reagiert auf jede Änderung und prüft in der Logik den Status der Anmeldung. Der Betrag ist Kosten pro Person mal Teilnehmer (Klassenkamerad plus Begleitpersonen) mit Zahlungsstatus bezahlt."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Greife auf die vorhandenen Daten zurück",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Teilnehmerliste einsehen und durchsuchen",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Zusagen je Status zählen",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "klassentreffen": {
+      "titel": "intent:klassentreffen-anlegen",
+      "jubilaeum_jahre": "intent:klassentreffen-anlegen",
+      "termin": "intent:klassentreffen-anlegen",
+      "anmeldeschluss": "intent:klassentreffen-anlegen",
+      "location_name": "intent:klassentreffen-anlegen",
+      "location_strasse": "intent:klassentreffen-anlegen",
+      "location_hausnummer": "intent:klassentreffen-anlegen",
+      "location_plz": "intent:klassentreffen-anlegen",
+      "location_ort": "intent:klassentreffen-anlegen",
+      "kosten_pro_person": "intent:klassentreffen-anlegen",
+      "beschreibung": "intent:klassentreffen-anlegen"
+    },
+    "anmeldungen": {
+      "klassentreffen": "intent:klassenkameraden-einladen",
+      "klassenkamerad": "intent:klassenkameraden-einladen",
+      "status": "intent:rueckmeldung-erfassen",
+      "zahlungsstatus": "intent:rueckmeldung-erfassen",
+      "anzahl_begleitpersonen": "intent:rueckmeldung-erfassen",
+      "uebernachtung": "intent:rueckmeldung-erfassen",
+      "essenswuensche": "intent:rueckmeldung-erfassen",
+      "bemerkung": "intent:rueckmeldung-erfassen"
+    },
+    "programm_und_aufgaben": {
+      "klassentreffen": "intent:programm-aufgabe-planen",
+      "titel": "intent:programm-aufgabe-planen",
+      "art": "intent:programm-aufgabe-planen",
+      "termin": "intent:programm-aufgabe-planen",
+      "verantwortlicher": "intent:programm-aufgabe-planen",
+      "status": "intent:programm-aufgabe-planen",
+      "beschreibung": "intent:programm-aufgabe-planen"
+    },
+    "budget": {
+      "klassentreffen": "intent:budget-planen",
+      "bezeichnung": "intent:budget-planen",
+      "art": "intent:budget-planen",
+      "kategorie": "intent:budget-planen",
+      "geplanter_betrag": "intent:budget-planen",
+      "tatsaechlicher_betrag": "tool:budget-teilnahmegebuehren-buchen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Zusagen und Absagen zum Klassentreffen",
+      "Offene Aufgaben",
+      "Budget geplant gegen tatsächlich",
+      "Tage bis Anmeldeschluss und Termin"
+    ],
+    "hints": [
+      "Anmeldungen nach Status zeigen",
+      "Offene Zahlungen hervorheben",
+      "Aufgaben nach Verantwortlichem und Termin sortieren"
+    ],
+    "writes": [
+      {
+        "entity": "programm_und_aufgaben",
+        "fields": [
+          "status"
+        ],
+        "how": "inline"
+      }
+    ],
+    "wishes": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "Klassenkameraden": {
+      "placeholders_set": 9,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln und kein sinnvoller Standardwert für den Kontaktstatus."
+    },
+    "Klassentreffen": {
+      "placeholders_set": 11,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Stammdaten ohne numerische Berechnungskette gibt (Kosten pro Person ohne Mengenfeld)."
+    },
+    "Anmeldungen": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "status",
+        "zahlungsstatus",
+        "anzahl_begleitpersonen"
+      ],
+      "computed_keys": [
+        "_gesamtkosten"
+      ],
+      "reason": "Gesamtkosten als virtuelles Feld: (Begleitpersonen + 1) mal Kosten pro Person aus dem Klassentreffen, da kein Summenfeld existiert."
+    },
+    "Programm und Aufgaben": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es keine numerischen Felder und keine Datumspaare gibt; die Kosten des Klassentreffens sind hier nicht sinnvoll verrechenbar."
+    },
+    "Budget": {
+      "placeholders_set": 6,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formel, da Beträge frei erfasst werden und kein Datumspaar oder Mengenbezug besteht; die Kosten pro Person ohne Teilnehmerzahl ergeben keine sinnvolle Summe."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "KlassenkameradenDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "geburtsname": "z. B. Schmidt",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 12a",
+    "plz": "z. B. 50667",
+    "ort": "z. B. Köln",
+    "email": "z. B. anna@beispiel.de",
+    "bemerkungen": "Notizen zur Person"
+  },
+  "KlassentreffenDialog.tsx": {
+    "titel": "z. B. Klassentreffen Abi 2006",
+    "jubilaeum_jahre": "z. B. 20",
+    "termin": "Wann findet das Treffen statt?",
+    "anmeldeschluss": "Bis wann anmelden?",
+    "location_name": "z. B. Gasthof Linde",
+    "location_strasse": "z. B. Hauptstraße",
+    "location_hausnummer": "z. B. 12a",
+    "location_plz": "z. B. 80331",
+    "location_ort": "z. B. München",
+    "kosten_pro_person": "z. B. 35",
+    "beschreibung": "Was sollten Gäste wissen?"
+  },
+  "AnmeldungenDialog.tsx": {
+    "klassentreffen": "Welches Klassentreffen?",
+    "klassenkamerad": "Welcher Klassenkamerad?",
+    "anzahl_begleitpersonen": "z. B. 1",
+    "essenswuensche": "z. B. vegetarisch, laktosefrei",
+    "bemerkung": "Weitere Hinweise zur Anmeldung"
+  },
+  "ProgrammUndAufgabenDialog.tsx": {
+    "klassentreffen": "Welches Klassentreffen?",
+    "titel": "z. B. Begrüßung im Festsaal",
+    "termin": "Wann findet es statt?",
+    "verantwortlicher": "Wer ist verantwortlich?",
+    "beschreibung": "Details, Hinweise, Absprachen"
+  },
+  "BudgetDialog.tsx": {
+    "klassentreffen": "Welches Klassentreffen?",
+    "bezeichnung": "z. B. Saalmiete",
+    "kategorie": "z. B. Location, Verpflegung",
+    "geplanter_betrag": "z. B. 500",
+    "tatsaechlicher_betrag": "z. B. 480",
+    "zahlungsdatum": "Wann wurde bezahlt?"
+  }
+}

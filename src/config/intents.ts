@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconCalendarPlus, IconMailPlus, IconMessageCheck, IconListCheck, IconCoinEuro } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,11 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/klassentreffen-anlegen', label: { de: 'Klassentreffen anlegen', en: 'Create class reunion' }, icon: IconCalendarPlus, description: 'Das 45-jährige Klassentreffen mit Termin, Location und Kosten anlegen' },
+  { path: '/intents/klassenkameraden-einladen', label: { de: 'Klassenkameraden einladen', en: 'Invite classmates' }, icon: IconMailPlus, description: 'Mehrere Klassenkameraden auf einmal zu einem Klassentreffen einladen' },
+  { path: '/intents/rueckmeldung-erfassen', label: { de: 'Rückmeldung erfassen', en: 'Record response' }, icon: IconMessageCheck, description: 'Zusage oder Absage mit Begleitpersonen, Übernachtung und Zahlung erfassen' },
+  { path: '/intents/programm-aufgabe-planen', label: { de: 'Programm und Aufgaben planen', en: 'Plan program and tasks' }, icon: IconListCheck, description: 'Programmpunkte und Aufgaben mit Verantwortlichen und Termin anlegen' },
+  { path: '/intents/budget-planen', label: { de: 'Budget planen', en: 'Plan budget' }, icon: IconCoinEuro, description: 'Einnahmen und Ausgaben mit geplanten Beträgen erfassen' },
   // </custom:intents>
 ];
 
@@ -52,7 +58,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with

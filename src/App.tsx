@@ -14,6 +14,12 @@ import { IntentPolicyLoader } from '@/components/IntentPolicyLoader';
 import IntentsAdmin from '@/pages/IntentsAdmin';
 import AppMap from '@/pages/AppMap';
 // <custom:imports>
+const IntentKlassentreffenAnlegenPage = lazy(() => import('@/pages/intents/KlassentreffenAnlegenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentKlassenkameradenEinladenPage = lazy(() => import('@/pages/intents/KlassenkameradenEinladenPage'));
+const IntentRueckmeldungErfassenPage = lazy(() => import('@/pages/intents/RueckmeldungErfassenPage'));
+const IntentProgrammAufgabePlanenPage = lazy(() => import('@/pages/intents/ProgrammAufgabePlanenPage'));
+const IntentBudgetPlanenPage = lazy(() => import('@/pages/intents/BudgetPlanenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -85,6 +91,11 @@ export default function App() {
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 <Route path="verwaltung/oeffentliche-seiten/:slug/felder" element={<PublicPageFields />} />
                 {/* <custom:routes> */}
+                <Route path="intents/klassentreffen-anlegen" element={<Suspense fallback={<DashboardSkeleton />}><IntentKlassentreffenAnlegenPage /></Suspense>} />
+                <Route path="intents/klassenkameraden-einladen" element={<Suspense fallback={<DashboardSkeleton />}><IntentKlassenkameradenEinladenPage /></Suspense>} />
+                <Route path="intents/rueckmeldung-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentRueckmeldungErfassenPage /></Suspense>} />
+                <Route path="intents/programm-aufgabe-planen" element={<Suspense fallback={<DashboardSkeleton />}><IntentProgrammAufgabePlanenPage /></Suspense>} />
+                <Route path="intents/budget-planen" element={<Suspense fallback={<DashboardSkeleton />}><IntentBudgetPlanenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
